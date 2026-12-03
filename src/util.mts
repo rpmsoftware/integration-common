@@ -579,7 +579,7 @@ export const getOrCreate = (object: THashMap, key: string, defaultValue?: any) =
     return result;
 };
 
-export const getEager = (object: THashMap, id: string, error?: string) => {
+export const getEager = <T,>(object: THashMap<T>, id: string, error?: string) => {
     const result = object[id];
     result === undefined && throwError(
         error || `Property "${id}" not found in object: ${JSON.stringify(object)}`,
