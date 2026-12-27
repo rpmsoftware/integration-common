@@ -597,7 +597,7 @@ function demandArrayValue<T>(this: T[], predicate: (value: T, index: number, obj
     return result;
 }
 
-export type THashMap<T = any> = Record<string, T>;
+export type THashMap<T = any> = Record<symbol | string, T>;
 
 function arrayAggregate(this: any[], aggrProp: string, reducer: () => any, groupProps: string | string[]) {
     const result = arrayGroup.call(this, aggrProp, groupProps);
